@@ -20,7 +20,7 @@ if [ "$(id -u)" -ne 0 ]; then
 fi
 say() { echo "[install_power_root_unit] $*"; }
 say "1/6 validating the policy"
-python3 -I -c "import json,sys; json.load(open('$HERE/data/power/policy.json'))"
+python3 -I -c 'import json, sys; f=open(sys.argv[1], encoding="utf-8"); json.load(f); f.close()' "$HERE/data/power/policy.json"
 say "2/6 installing the applier and the shared reader to /usr/local/libexec/mbp14"
 install -d -m 0755 /usr/local/libexec/mbp14 /etc/mbp14
 install -m 0755 "$HERE/scripts/mbp14_power_apply.py" /usr/local/libexec/mbp14/mbp14-power-policy

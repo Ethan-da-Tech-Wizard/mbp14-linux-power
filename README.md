@@ -1,5 +1,7 @@
 # mbp14: touchpad, battery and power-policy files for one 2017 laptop
 
+[![CI](https://github.com/Ethan-da-Tech-Wizard/mbp14-linux-power/actions/workflows/ci.yml/badge.svg)](https://github.com/Ethan-da-Tech-Wizard/mbp14-linux-power/actions/workflows/ci.yml)
+
 A small, readable set of system files and scripts for the 2017 13-inch two-port laptop whose DMI `product_name` ends in `BookPro14,1`. It contains a touchpad and keyboard quirk file, a module option for the Apple SPI driver, runtime power-management rules that keep the touchpad controllers awake, battery-saving sysctl and modprobe settings, a root power policy with AC and battery modes plus a fast hold loop, and a read-only checker that tells you whether the policy is holding. Everything is plain text under `/etc` and `/usr/local`, and every installer has an undo. Some comments contain placeholders in double curly braces where personal details of the original author were removed; see [docs/PLACEHOLDERS.md](docs/PLACEHOLDERS.md).
 
 > **SAFETY. Read this first.**
@@ -95,6 +97,10 @@ data/power/policy.json         the AC and battery values
 data/power/units/              systemd units and the plug/unplug udev rule
 docs/                          the documents linked below
 ```
+
+## Live Verification Proof
+
+![Real live terminal verification of mbp14-linux-power](assets/live-run-screenshot.png)
 
 ## Visual Walkthrough & Diagnostics
 
